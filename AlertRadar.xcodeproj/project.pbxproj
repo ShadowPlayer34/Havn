@@ -333,7 +333,7 @@
 				PROJECT_UNIQUE_VALUE = CLCTE0RA;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				THREAT_API_BASE_URL = "http://127.0.0.1:8000";
-				"THREAT_API_BASE_URL[sdk=iphoneos*]" = "http://Andrews-MacBook-Pro.local:8000";
+				"THREAT_API_BASE_URL[sdk=iphoneos*]" = "https://andrews-macbook-pro.tail291a42.ts.net";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				WATCHOS_DEPLOYMENT_TARGET = 27.0;
@@ -398,7 +398,7 @@
 				PROJECT_UNIQUE_VALUE = CLCTE0RA;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				THREAT_API_BASE_URL = "http://127.0.0.1:8000";
-				"THREAT_API_BASE_URL[sdk=iphoneos*]" = "http://Andrews-MacBook-Pro.local:8000";
+				"THREAT_API_BASE_URL[sdk=iphoneos*]" = "https://andrews-macbook-pro.tail291a42.ts.net";
 				SWIFT_COMPILATION_MODE = wholemodule;
 				WATCHOS_DEPLOYMENT_TARGET = 27.0;
 				XROS_DEPLOYMENT_TARGET = 27.0;

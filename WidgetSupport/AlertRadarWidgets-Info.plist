@@ -7,5 +7,7 @@
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.widgetkit-extension</string>
 	</dict>
+	<key>ThreatAPIBaseURL</key>
+	<string>$(THREAT_API_BASE_URL)</string>
 </dict>
 </plist>

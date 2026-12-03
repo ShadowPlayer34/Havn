@@ -92,7 +92,7 @@ docker compose exec worker python scripts/seed_demo_threats.py clear   # remove 
 3. Change the App Group `group.com.vectoralert.alertradar` to one your team owns. Change it in both entitlements files in `WidgetSupport/` and in `WidgetSnapshotStore.appGroup`.
 4. Run on an iOS 26+ simulator.
 
-The app and the widget extension both talk to `http://127.0.0.1:8000` by default. To point them at another server, set `ThreatAPIBaseURL` in each target's Info.plist. A real iPhone needs an address it can reach.
+The server address is the `THREAT_API_BASE_URL` build setting at project level, which both targets' Info.plists read as `ThreatAPIBaseURL`. Simulator builds use `http://127.0.0.1:8000`. Builds for a real iPhone use the Mac's Bonjour name, `http://<LocalHostName>.local:8000`, because on the phone 127.0.0.1 is the phone itself. Change it to your Mac's name (`scutil --get LocalHostName`). The phone has to be on the same Wi-Fi as the Mac, and the app asks for Local Network access the first time it connects. Plain HTTP is allowed only for local addresses (`NSAllowsLocalNetworking`).
 
 ## Project layout
 

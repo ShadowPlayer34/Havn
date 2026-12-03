@@ -102,6 +102,17 @@ nonisolated struct Shelter: Codable, Equatable, Sendable, Identifiable {
         return buildingType
     }
 
+    /// A backend from before the `wifi` field passed only a "yes", as this exact note.
+    private static let wifiNote = "Wi-Fi available"
+
+    /// Yes, no, or nil when the register does not say.
+    var hasWiFi: Bool? {
+        wifi ?? (notes == Self.wifiNote ? true : nil)
+    }
+
+    /// `notes`, minus the old Wi-Fi flag that now has a row of its own.
+    var registerNote: String? { notes == Self.wifiNote ? nil : notes }
+
     nonisolated struct PhoneNumber: Hashable, Sendable {
         /// As the register prints it.
         let display: String

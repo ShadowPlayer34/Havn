@@ -221,7 +221,7 @@ struct ShelterDetailSheet: View {
                     accent: accessible ? VA.green : VA.secondary(0.8), checked: .accessible)
                 divider
             }
-            if let wifi = shelter.wifi {
+            if let wifi = shelter.hasWiFi {
                 row("WI-FI", value: wifi ? String(localized: "Yes") : String(localized: "No"),
                     accent: wifi ? VA.green : VA.secondary(0.8), checked: .wifi)
                 divider
@@ -230,7 +230,7 @@ struct ShelterDetailSheet: View {
                 row("DISTRICT", value: district)
                 divider
             }
-            if let note = shelter.notes {
+            if let note = shelter.registerNote {
                 row("NOTE", value: note)
                 divider
             }

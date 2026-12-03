@@ -145,7 +145,7 @@ extension Shelter {
             case .location: true
             case .hours: !(workingTime ?? "").isEmpty
             case .accessible: accessible != nil
-            case .wifi: wifi != nil
+            case .wifi: hasWiFi != nil
             }
         }
     }
@@ -156,7 +156,7 @@ extension Shelter {
         case .location: String(localized: "The entrance is where the pin is")
         case .hours: workingTime ?? ""
         case .accessible: accessible == true ? String(localized: "Yes") : String(localized: "No")
-        case .wifi: wifi == true ? String(localized: "Yes") : String(localized: "No")
+        case .wifi: hasWiFi == true ? String(localized: "Yes") : String(localized: "No")
         }
     }
 }

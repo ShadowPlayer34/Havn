@@ -92,7 +92,7 @@ docker compose exec worker python scripts/seed_demo_threats.py clear   # remove 
 3. Change the App Group `group.com.vectoralert.alertradar` to one your team owns. Change it in both entitlements files in `WidgetSupport/` and in `WidgetSnapshotStore.appGroup`.
 4. Run on an iOS 26+ simulator.
 
-The app and the widget extension both talk to `http://127.0.0.1:8000` by default. To point them at another server, set `ThreatAPIBaseURL` in each target's Info.plist. A real iPhone needs an address it can reach.
+The server address is the `THREAT_API_BASE_URL` build setting at project level, which both targets' Info.plists read as `ThreatAPIBaseURL`. Simulator builds use `http://127.0.0.1:8000`. Builds for a real iPhone can't use that address, because on the phone 127.0.0.1 is the phone itself. They use the Mac's Tailscale HTTPS address, `https://<mac>.<tailnet>.ts.net`, which `tailscale serve` puts in front of the local backend (see the backend README, "Reaching it from a phone"). It works from any network while the Mac is awake, for devices in your tailnet and for people you share the Mac with. Set `THREAT_API_BASE_URL[sdk=iphoneos*]` to your own Mac's address. The backend is not reachable over the LAN, and the app makes no plain-HTTP exceptions.
 
 ## Project layout
 
